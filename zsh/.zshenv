@@ -3,9 +3,10 @@
 # -------- coding agents --------
 # The one place that gives coding agents their own Git identity (README "Coding agents").
 # It keys on the marker each harness puts in the shells it starts, whatever config folder it
-# runs from: Claude Code sets CLAUDECODE, Codex sets CODEX_THREAD_ID. A new harness only needs
-# its marker added here. Never key on anything my own terminal could have.
-if [[ -n $CLAUDECODE || -n $CODEX_THREAD_ID ]]; then
+# runs from: Claude Code sets CLAUDECODE, Codex sets CODEX_THREAD_ID, the Cursor SDK (T3's Grok
+# and Cursor threads) sets CURSOR_AGENT. A new harness only needs its marker added here. Never
+# key on anything my own terminal could have.
+if [[ -n $CLAUDECODE || -n $CODEX_THREAD_ID || -n $CURSOR_AGENT ]]; then
   # gh and git's HTTPS credential helper use the agent token; ~/.ssh/config and .zshrc see this
   # variable and keep the agent's ssh and gh away from 1Password
   export GH_CONFIG_DIR=$HOME/.config/gh-agent
